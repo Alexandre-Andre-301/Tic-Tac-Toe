@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    /* Fundo escuro com degradê profundo */
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    overflow: hidden;
+}
+
+/* Container principal com Glassmorphism */
+.upper-root {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    width: 95%;
+    max-width: 420px;
+    text-align: center;
+    margin: 10px;
+}
+
+h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    background: linear-gradient(to right, #00f2fe, #4facfe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+h2 {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: #b3b3cc;
+    margin-bottom: 25px;
+}
+
+/* Placar Estilizado */
+.scoreboard {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 242, 254, 0.2);
+}
+
+.score-item {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #4facfe;
+    letter-spacing: 1px;
+}
+
+.score-item span {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+/* Botão de Início e Restart com Brilho */
+.botao {
+    background: linear-gradient(45deg, #00f2fe, #4facfe);
+    color: #fff;
+    border: none;
+    padding: 14px 35px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 15px rgba(0, 242, 254, 0.3);
+    transition: all 0.3s ease;
+}
+
+.botao:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 20px rgba(0, 242, 254, 0.5);
+}
+
+/* Grid do Tabuleiro Responsivo */
+.main-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+}
+
+/* Células (Quadrados) */
+.container {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.container:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(0, 242, 254, 0.4);
+}
+
+/* Estilo do X (Ciano) e O (Rosa/Néon) */
+.x-mark {
+    color: #00f2fe;
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-shadow: 0 0 15px rgba(0, 242, 254, 0.7);
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.o-mark {
+    color: #ff0844;
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-shadow: 0 0 15px rgba(255, 8, 68, 0.7);
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Modal de Resultado */
+#result-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 10, 20, 0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    background: #1a1a2e;
+    padding: 40px;
+    border-radius: 24px;
+    border: 1px solid #00f2fe;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0, 242, 254, 0.2);
+    width: 85%;
+    max-width: 320px;
+}
+
+.modal-content h3 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+/* Animação de Entrada */
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.4); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Ajustes para ecrãs pequenos (Telemóveis) */
+@media (max-width: 380px) {
+    .upper-root { padding: 20px; }
+    h1 { font-size: 1.7rem; }
+    .x-mark, .o-mark { font-size: 2rem; }
+    .container { border-radius: 12px; }
+}
